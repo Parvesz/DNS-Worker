@@ -34,7 +34,13 @@
 ### Quick Start
 
 #### Deploy to Cloudflare Workers
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Oppidi/DNS-Worker)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Parvesz/DNS-Worker)
+
+For Cloudflare Workers Builds, use:
+- **Build command:** `npm run build`
+- **Deploy command:** `npm run deploy`
+
+The deploy command applies D1 migrations through the `DB` binding before publishing the Worker. The Deploy to Cloudflare flow provisions the D1 database for your account. For a local/manual deployment, run `npm run deploy:manual` (build, migrate, and deploy).
 
 #### Standalone Server via npm
 ```bash

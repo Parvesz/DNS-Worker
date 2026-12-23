@@ -129,7 +129,7 @@ async function main(): Promise<void> {
       ],
       tip: [
         'When DATABASE_SERVICE=Turso, migrations run via the HTTP Hrana v2 pipeline directly.',
-        'When DATABASE_SERVICE=D1, migrations run via "wrangler d1 migrations apply dns_worker_db --remote".'
+        'When DATABASE_SERVICE=D1, migrations run via "wrangler d1 migrations apply DB --remote".'
       ]
     }));
     process.exit(0);
@@ -268,11 +268,11 @@ async function main(): Promise<void> {
         bullet: '• ',
         items: [
           { label: 'Database Service', value: 'Cloudflare D1 (Remote)' },
-          { label: 'Database Name', value: 'dns_worker_db' }
+          { label: 'Database Binding', value: 'DB' }
         ]
       }));
 
-      const result = spawnSync('npx', ['wrangler', 'd1', 'migrations', 'apply', 'dns_worker_db', '--remote'], {
+      const result = spawnSync('npx', ['wrangler', 'd1', 'migrations', 'apply', 'DB', '--remote'], {
         input: 'y\n',
         stdio: ['pipe', 'inherit', 'inherit'],
         shell: true

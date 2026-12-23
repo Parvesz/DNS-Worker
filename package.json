@@ -37,7 +37,7 @@
     "docs:dev": "npm --prefix docs run dev",
     "docs:build": "npm --prefix docs run build",
     "docs:convert-tw": "npm --prefix docs run convert-tw",
-    "deploy": "npm run build && npm run db:migrate:prod && wrangler deploy",
+    "deploy": "npm run db:migrate:prod && wrangler deploy",
     "deploy:skipdb": "npm run build && wrangler deploy",
     "build": "npm run ui:build",
     "build:pages": "npm run db:generate-migrations && npm run ui:build && npx esbuild src/index.ts --bundle --outfile=static/_worker.js --platform=neutral --format=esm --minify --external:cloudflare:* --external:node:*",
@@ -69,7 +69,8 @@
     "ui:build": "node -e \"if (!require('fs').existsSync('web/node_modules')) { require('child_process').execSync('npm run ui:install', {stdio: 'inherit'}); }\" && cd web && npm run build",
     "ui:install": "cd web && npm install",
     "tag-promote": "npm version patch",
-    "tag-push": "git push && git push --tags"
+    "tag-push": "git push && git push --tags",
+    "deploy:manual": "npm run build && npm run deploy"
   },
   "keywords": [
     "dns",
