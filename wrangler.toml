@@ -13,9 +13,8 @@ minify = true
 # Disable preview URLs for deployed versions.
 preview_urls = false
 
-[build]
-# Build the project before deployment.
-command = "npm run build"
+# Workers Builds runs the CI build command before the deploy command.
+# Do not add [build].command here, or Wrangler will run the frontend build a second time.
 
 [assets]
 # Local directory containing static files.
